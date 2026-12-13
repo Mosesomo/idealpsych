@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const page = pages[slug]
   if (!page) return { title: 'Page not found | Ideal Psych' }
-  return { title: `${page.eyebrow} | Ideal Psych`, description: page.intro }
+  return { title: page.eyebrow, description: page.intro }
 }
 
 export default async function ContentPage({ params }: { params: Promise<{ slug: string }> }) {

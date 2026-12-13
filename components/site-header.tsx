@@ -48,7 +48,7 @@ export function SiteHeader() {
           </div>
           {primaryLinks.slice(1).map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
         </nav>
-        <Button className="header-cta" render={<Link href="/contact/" />}>Schedule a consultation</Button>
+        <Button className="header-cta" nativeButton={false} render={<Link href="/contact/" />}>Schedule a consultation</Button>
       </div>
       {open && <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
         <Link href="/" onClick={() => setOpen(false)}>Home</Link>
@@ -58,7 +58,7 @@ export function SiteHeader() {
           <div className="mobile-service-links">{services.map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}</div>
         </details>
         {primaryLinks.slice(1).map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
-        <Button render={<Link href="/contact/" onClick={() => setOpen(false)} />}>Schedule a consultation</Button>
+        <Button nativeButton={false} render={<Link href="/contact/" onClick={() => setOpen(false)} />}>Schedule a consultation</Button>
       </nav>}
     </header>
   )

@@ -6,7 +6,7 @@ import { Reveal } from '@/components/reveal'
 import { cms } from '@/lib/cms'
 import { formatDate } from 'v0-cms/react'
 
-export const metadata = { title: 'Mental Health Blog | Ideal Psych', description: 'Mental health education, psychiatric care tips, and personal wellness insights from Ideal Psych Behavioral Health.' }
+export const metadata = { title: 'Mental Health Blog', description: 'Mental health education, psychiatric care tips, and personal wellness insights from Ideal Psych Behavioral Health.' }
 
 export default async function BlogPage() {
   const entries = (await cms.getEntries('blog')).filter((entry) => entry.data.status === 'published').sort((a, b) => String(b.data.date ?? '').localeCompare(String(a.data.date ?? '')))

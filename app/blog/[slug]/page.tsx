@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const entry = await cms.getEntry('blog', slug)
   if (!entry || entry.data.status !== 'published') return { title: 'Article not found | Ideal Psych' }
-  return { title: `${entry.title} | Ideal Psych`, description: entry.data.description }
+  return { title: entry.title, description: entry.data.description }
 }
 
 export default async function BlogArticle({ params }: { params: Promise<{ slug: string }> }) {
