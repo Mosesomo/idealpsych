@@ -23,7 +23,7 @@ export default async function BlogArticle({ params }: { params: Promise<{ slug: 
   const entry = await cms.getEntry('blog', slug)
   if (!entry || entry.data.status !== 'published') notFound()
   return <><SiteHeader /><main>
-    <section className="inner-hero article-hero"><div className="site-container inner-hero-inner"><Link className="back-link" href="/blog/"><ArrowLeft aria-hidden="true" /> All articles</Link><span className="eyebrow"><span className="eyebrow-dot" /> {entry.data.date ? formatDate(entry.data.date) : 'Ideal Psych'}</span><h1>{entry.title}</h1><p>{entry.data.description}</p></div></section>
+    <section className="inner-hero article-hero"><div className="site-container inner-hero-inner"><div className="inner-hero-copy"><Link className="back-link" href="/blog/"><ArrowLeft aria-hidden="true" /> All articles</Link><span className="eyebrow"><span className="eyebrow-dot" /> {entry.data.date ? formatDate(entry.data.date) : 'Ideal Psych'}</span><h1>{entry.title}</h1><p>{entry.data.description}</p></div><div className="inner-hero-image"><img src="https://idealpsych.com/wp-content/uploads/2025/03/Ideal-Psych-Behavioral-Health-1.webp" alt="A calm, supportive behavioral health visit" /></div></div></section>
     <article className="article-body site-container"><Content markdown={entry.body} className="cms-prose" /></article>
   </main><SiteFooter /></>
 }

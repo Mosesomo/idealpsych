@@ -1,5 +1,12 @@
 export type PageSection = { heading: string; body: string; items?: string[] }
-export type PageData = { title: string; eyebrow: string; intro: string; sections: PageSection[] }
+export type PageData = {
+  title: string
+  eyebrow: string
+  intro: string
+  sections: PageSection[]
+  image?: string
+  imageAlt?: string
+}
 
 export const serviceLinks = [
   { title: 'Psychiatric Evaluations', href: '/psychiatric-evaluations/', icon: 'assessment', summary: 'A thoughtful assessment to understand your needs and shape a personal care plan.' },
@@ -13,6 +20,8 @@ export const pages: Record<string, PageData> = {
   about: {
     title: 'Care that sees the whole person.', eyebrow: 'About Ideal Psych',
     intro: 'At Ideal Psych Behavioral Health, our team brings expertise and compassion together to support better mental health in our community.',
+    image: 'https://idealpsych.com/wp-content/uploads/2025/03/Ideal-Psych-Behavioral-Health-1.webp',
+    imageAlt: 'A clinician providing attentive behavioral health care',
     sections: [
       { heading: 'Our mission & vision', body: 'Our mission is to enhance the well-being of our community through comprehensive, innovative mental health services. We aim to set a standard for care grounded in compassion, effectiveness, and integrity.' },
       { heading: 'A thoughtful team, working together', body: 'Our clinicians and support staff bring experience and a collaborative approach to every care journey. We take the time to understand each person and build treatment around their needs.' },
