@@ -31,8 +31,12 @@ function HomePage() {
 }
 
 function DetailPage({ data }: { data: PageData }) {
+  const fallbackImage = 'https://idealpsych.com/wp-content/uploads/2025/03/Home-2.webp'
   return <>
-    <section className="inner-hero"><div className="site-container inner-hero-inner"><span className="eyebrow"><span className="eyebrow-dot" /> {data.eyebrow}</span><h1>{data.title}</h1><p>{data.intro}</p><div className="hero-actions"><Button render={<Link href="/contact/" />}>Talk with our team <ArrowRight data-icon="inline-end" /></Button><a className="quiet-link" href="tel:+17326884875">(732) 688-4875</a></div></div><span className="inner-hero-mark" aria-hidden="true">IP</span></section>
+    <section className="inner-hero"><div className="site-container inner-hero-inner">
+      <div className="inner-hero-copy"><span className="eyebrow"><span className="eyebrow-dot" /> {data.eyebrow}</span><h1>{data.title}</h1><p>{data.intro}</p><div className="hero-actions"><Button render={<Link href="/contact/" />}>Talk with our team <ArrowRight data-icon="inline-end" /></Button><a className="quiet-link" href="tel:+17326884875">(732) 688-4875</a></div></div>
+      <div className="inner-hero-image"><img src={data.image ?? fallbackImage} alt={data.imageAlt ?? 'Mental health care at Ideal Psych'} /></div>
+    </div><span className="inner-hero-mark" aria-hidden="true">IP</span></section>
     <section className="detail-content site-container">
       {data.sections.map((section, index) => <Reveal key={section.heading} delay={index * 0.06}><section className="detail-section"><div className="detail-index font-mono">{String(index + 1).padStart(2, '0')}</div><div><h2>{section.heading}</h2><p>{section.body}</p>{section.items && <ul className="detail-list">{section.items.map((item) => <li key={item}>{item}</li>)}</ul>}</div></section></Reveal>)}
       {data.eyebrow === 'Contact Ideal Psych' && <div className="contact-details"><a href="tel:+17326884875"><span>Office</span><strong>(732) 688-4875</strong></a><a href="tel:+18622648062"><span>Personal</span><strong>(862) 264-8062</strong></a><a href="mailto:idealpsychiatrynj@outlook.com"><span>Email</span><strong>idealpsychiatrynj@outlook.com</strong></a></div>}
