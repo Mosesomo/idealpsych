@@ -5,7 +5,7 @@ import './globals.css'
 
 const body = DM_Sans({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
 const display = Fraunces({ subsets: ['latin'], variable: '--font-display', display: 'swap', axes: ['opsz'] })
-const poppins = Poppins({ subsets: ['latin'], variable: '--font-poppins', display: 'swap' })
+const poppins = Poppins({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-poppins', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://idealpsychiatrynj.com'),
