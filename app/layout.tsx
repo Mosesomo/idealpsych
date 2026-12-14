@@ -1,10 +1,11 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { DM_Sans, Fraunces } from 'next/font/google'
+import { DM_Sans, Fraunces, Poppins } from 'next/font/google'
 import './globals.css'
 
 const body = DM_Sans({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
 const display = Fraunces({ subsets: ['latin'], variable: '--font-display', display: 'swap', axes: ['opsz'] })
+const poppins = Poppins({ subsets: ['latin'], variable: '--font-poppins', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://idealpsychiatrynj.com'),
@@ -33,5 +34,5 @@ export const viewport: Viewport = {
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`bg-background ${body.variable} ${display.variable}`}><body className="font-sans antialiased">{children}{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
+  return <html lang="en" className={`bg-background ${body.variable} ${display.variable} ${poppins.variable}`}><body className="font-sans antialiased">{children}{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
 }
